@@ -17,7 +17,7 @@ SG Parking Finder helps drivers discover nearby HDB carparks, compare available 
 - Displays the number of available parking lots and the last reported update time.
 - Detects stale or missing availability data and warns users when availability cannot be confirmed.
 - Uses availability-based map marker colours to help users compare carparks.
-## Interactive parking map
+### Interactive parking map
 - Displays nearby carparks using Folium and OpenStreetMap.
 - Uses coloured markers to represent reported parking availability.
 - Shows carpark details, available lots, distance, and estimated parking price in clickable popups.
