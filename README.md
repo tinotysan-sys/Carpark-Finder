@@ -1,6 +1,9 @@
 # 🚗 SG Parking Finder
 A real-time HDB parking availability and price estimation web application for Singapore, built using Python, Streamlit, and government open data APIs.
 
+### 🌐 Live Demo
+**[Try SG Parking Finder](https://Carpark-Finder.streamlit.app/)**
+
 SG Parking Finder helps drivers discover nearby HDB carparks, compare available parking lots, estimate parking costs, and navigate to their preferred carpark. This programme uses data from Housing and Development Board, Singapore from data.gov.sg, including carpark availability API and dataset on carpark information.
 
 
