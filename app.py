@@ -440,7 +440,49 @@ if (
         st.caption(
             "Availability reflects the latest HDB data "
             "and may change before arrival. Distances "
-            "are straight-line estimates. Parking prices "
-            "are estimates and may not cover every "
-            "special charging rule."
+            "are straight-line estimates."
         )
+        st.caption(
+            "Parking prices are estimates based on "
+            "[HDB's official short-term parking charges]"
+            "(https://www.hdb.gov.sg/parking/other-parking-matters/shortterm-parking/shortterm-parking-charges). "
+            "Actual charges may vary."
+        )
+
+
+st.divider()
+
+with st.expander("Data Sources & Attribution"):
+
+    st.markdown("""
+    SG Parking Finder uses the following data sources:
+
+    - [HDB Carpark Availability](
+    https://data.gov.sg/datasets/d_ca933a644e55d34fe21f28b8052fac63/view
+    ) — Live parking availability.
+
+    - [HDB Carpark Information](
+    https://data.gov.sg/datasets/d_23f946fa557947f93a8043bbef41dd09/view
+    ) — Carpark locations and details.
+
+    - [OneMap API](
+    https://www.onemap.gov.sg/apidocs/
+    ) — Destination search.
+
+    - [HDB Short-Term Parking Charges](
+    https://www.hdb.gov.sg/parking/other-parking-matters/shortterm-parking/shortterm-parking-charges
+    ) — Parking rate reference.
+
+    - [OpenStreetMap](
+    https://www.openstreetmap.org/copyright
+    ) — Map data.
+
+    **Disclaimer:** Parking availability and prices
+    are estimates based on available information.
+    Actual conditions and charges may differ.
+
+    This is an independent project and is not
+    affiliated with or endorsed by the Singapore
+    Government.
+    """)
+
