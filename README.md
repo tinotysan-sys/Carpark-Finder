@@ -32,12 +32,14 @@ This project uses publicly accessible Singapore government datasets and APIs.
 
 | Data source | Purpose |
 |------------|---------|
-| HDB Carpark Availability | Latest reported parking lot availability |
-| HDB Carpark Information | Carpark locations, identifiers, parking types, and operating information |
-| OneMap API | Destination search and geographical coordinates |
-| HDB Short-Term Parking Charges | Official HDB parking rate reference |
+| [HDB Carpark Availability](https://data.gov.sg/datasets/d_ca933a644e55d34fe21f28b8052fac63/view) | Latest reported parking lot availability |
+| [HDB Carpark Information](https://data.gov.sg/datasets/d_23f946fa557947f93a8043bbef41dd09/view) | Carpark locations, identifiers, parking types, and operating information |
+| [OneMap API](https://www.onemap.gov.sg/apidocs/) | Destination search and geographical coordinates |
+| [HDB Short-Term Parking Charges](https://www.hdb.gov.sg/parking/other-parking-matters/shortterm-parking/shortterm-parking-charges) | Official HDB parking rate reference |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Map data and attribution |
 
-HDB datasets are provided under the Singapore Open Data Licence. This project is independent and is not affiliated with or endorsed by HDB, OneMap, or the Singapore Government.
+HDB datasets are provided under the [Singapore Open Data Licence](https://data.gov.sg/open-data-licence). 
+This project is independent and is not affiliated with or endorsed by HDB, OneMap, or the Singapore Government.
 
 
 ## Data Attribution and Disclaimer
