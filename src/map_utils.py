@@ -7,7 +7,7 @@ from html import escape
 import datetime
 
 
-def create_parking_map(df, dest_lat, dest_lon):
+def create_parking_map(df, dest_lat, dest_lon, show_predictions=False):
     # Create map centered on destination
     m = folium.Map(
         location=[dest_lat, dest_lon],
@@ -37,7 +37,7 @@ def create_parking_map(df, dest_lat, dest_lon):
         total = row["total_lots"]
         predicted = row["predicted_lots"]
 
-        has_prediction = pd.notna(predicted) and row.get("status") == "predicted"
+        has_prediction = pd.notna(predicted) and show_predictions
 
         if status != "Fresh":
             color = "#64748B"

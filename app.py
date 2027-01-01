@@ -410,7 +410,8 @@ if (
         parking_map = create_parking_map(
             result,
             dest_lat=lat,
-            dest_lon=lon
+            dest_lon=lon,
+            show_predictions=show_predictions
         )
 
         st_folium(
