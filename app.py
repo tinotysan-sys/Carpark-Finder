@@ -380,7 +380,7 @@ if (
         display["Availability"] = display.apply(
             lambda row: (
                 str(int(row["lots_available"]))
-                if row["availability_status"] == "Fresh"
+                if row["availability_status"] != "Unknown"
                 and pd.notna(row["lots_available"])
                 else "Unknown"
             ),
