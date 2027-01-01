@@ -47,7 +47,7 @@ def create_parking_map(df, dest_lat, dest_lon, show_predictions=False):
                 lots / total if pd.notna(lots) and pd.notna(total) and total > 0 else None
             )
             if status == "Stale":
-                label = "!"
+                label = "❗"
             else:
                 label = str(int(lots) if ratio != None else "?")
 

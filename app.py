@@ -440,7 +440,8 @@ if (
             "🟢 30%+ available | "
             "🟠 10–30% available | "
             "🔴 Below 10% available | "
-            "⚪ Stale or unknown"
+            "⚪ Unknown | "
+            "❗ Outdated availability"
         )
 
         # Results table
