@@ -8,6 +8,8 @@ from src.availability_api import load_carpark_data, check_availability_freshness
 from src.onemap_api import get_destination_coordinates, get_destination_suggestions
 from src.geospatial import find_nearest_carpark
 from src.pricing import add_prices
+from src.forecasting import predict_nearby
+from src.hybrid_forecasting import predict_hybrid
 
 from streamlit_folium import st_folium
 from src.map_utils import create_parking_map
@@ -94,6 +96,8 @@ def find_parking(place, n, duration, start_time):
         start_time=start_time,
         duration_mins=duration
     )
+
+    result = predict_hybrid(result, target_time=start_time)
 
     return result, lat, lon
 
@@ -344,6 +348,11 @@ if (
             minutes=duration_used
         )
 
+        if (start_time - datetime.now(SGT)).total_seconds() / 60 >= 7.5:
+            show_predictions = True
+        else:
+            show_predictions = False
+
         st.info(
             f"Parking period: "
             f"{start_time:%d %b %Y, %I:%M %p} "
@@ -361,6 +370,16 @@ if (
                 else "Unknown"
             ),
             axis=1
+        )
+
+        display["Predicted availability"] = (
+            result["predicted_lots"].apply(
+                lambda value: (
+                    f"{int(value)} lots"
+                    if pd.notna(value)
+                    else "Unavailable"
+                )
+            )
         )
 
         display["Last updated"] = (
@@ -409,17 +428,34 @@ if (
         )
 
         # Results table
-        st.dataframe(
-            display[
-                [
-                    "Carpark",
-                    "Distance (m)",
-                    "Availability",
-                    "Status",
-                    "Last updated",
-                    "Estimated price"
-                ]
-            ],
+        if show_predictions:
+            st.dataframe(
+                display[
+                    [
+                        "Carpark",
+                        "Distance (m)",
+                        "Predicted availability",
+                        "Estimated price"
+                    ]
+                ],
+                hide_index=True,
+                use_container_width=True
+            )
+            st.caption("Predicted availability value is a rough estimation "
+                       "of the availability of parking at a location at a future time, "
+                       "it is not the actual value")
+        else:
+            st.dataframe(
+                display[
+                    [
+                       "Carpark",
+                        "Distance (m)",
+                        "Availability",
+                        "Status",
+                        "Last updated",
+                        "Estimated price"
+                    ]
+                ],
             hide_index=True,
             use_container_width=True
         )

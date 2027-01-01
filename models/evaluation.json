@@ -1,0 +1,10 @@
+{
+  "min_distinct_days": 3,
+  "history_start": "2025-11-01 21:45:00+08:00",
+  "history_end": "2026-12-27 23:44:26+08:00",
+  "test_start_date": "2026-12-15",
+  "coverage": 1.0,
+  "mae_lots": 22.37255968524476,
+  "mae_ratio": 0.07963813388364686,
+  "baseline_mae_lots": 27.694863819669266
+}

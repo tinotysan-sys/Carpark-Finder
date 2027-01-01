@@ -8,3 +8,5 @@ pyproj
 python-dotenv
 holidays
 pytest
+scikit-learn
+joblib

@@ -4,6 +4,7 @@ import pandas as pd
 from folium import DivIcon
 from urllib.parse import urlencode
 from html import escape
+import datetime
 
 
 def create_parking_map(df, dest_lat, dest_lon):
@@ -32,9 +33,11 @@ def create_parking_map(df, dest_lat, dest_lon):
             continue
 
         status = row.get("availability_status", "Unknown")
-
         lots = row["lots_available"]
         total = row["total_lots"]
+        predicted = row["predicted_lots"]
+
+        has_prediction = pd.notna(predicted) and row.get("status") == "predicted"
 
         if status != "Fresh":
             color = "#64748B"
@@ -62,19 +65,39 @@ def create_parking_map(df, dest_lat, dest_lon):
                                                                             )
         
         if status == "Fresh" and pd.notna(lots):
-            availability_text = f"{int(lots)} lots available"
+            current_text = f"{int(lots)} lots"
         elif status == "Stale":
-            availability_text = "Availability outdated"
+            current_text = "Availability outdated"
         else:
-            availability_text = "Availability unknown"
+            current_text = "Availability unknown"
 
         address = escape(str(row["address"]))
         price = escape(str(row["price"]))
 
+        if has_prediction:
+            predicted_text = f"{int(predicted)} lots"
+            availability_html = f"""
+                <p>
+                    Currently available:
+                    <b>{current_text}</b>
+                </p>
+                <p>
+                    Predicted:
+                    <b>{predicted_text}</b>
+                </p>
+            """
+        else:
+            availability_html = f"""
+                <p>
+                    Available lots:
+                    <b>{current_text}</b>
+                </p>
+            """
+
         popup_html = f"""
         <div style="min-width:180px">
             <b>{address}</b>
-            <p>Available lots: <b>{availability_text}</b></p>
+            {availability_html}
             <p>Distance: {row['distance_m']:.0f} m</p>
             <p>Estimated price: {price}</p>
             <a
