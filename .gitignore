@@ -34,3 +34,12 @@ htmlcov/
 # Temporary files and logs
 *.log
 *.tmp
+
+# Historical databases
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.db-journal
+
+# Historical collection logs
+data/failed_requests.txt
