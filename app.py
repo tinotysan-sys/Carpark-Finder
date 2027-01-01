@@ -14,9 +14,6 @@ from src.hybrid_forecasting import predict_hybrid
 from streamlit_folium import st_folium
 from src.map_utils import create_parking_map
 
-import folium
-
-st.write("Folium version:", folium.__version__)
 
 # --------------------------------------------
 # OneMap destination matching

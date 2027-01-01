@@ -4,7 +4,6 @@ import pandas as pd
 from folium import DivIcon
 from urllib.parse import urlencode
 from html import escape
-import datetime
 
 
 def create_parking_map(df, dest_lat, dest_lon, show_predictions=False):
