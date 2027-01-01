@@ -17,6 +17,7 @@ from src.map_utils import create_parking_map
 import folium
 
 st.write("Folium version:", folium.__version__)
+st.write("st Folium version:", st_folium.__version__)
 
 # --------------------------------------------
 # OneMap destination matching
