@@ -1,6 +1,6 @@
 streamlit
-streamlit-folium
-folium
+streamlit-folium==0.28.1
+folium==1.0.0
 pandas
 numpy
 requests
