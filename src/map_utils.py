@@ -38,7 +38,7 @@ def create_parking_map(df, dest_lat, dest_lon, show_predictions=False):
 
         has_prediction = pd.notna(predicted) and show_predictions
 
-        if status != "Fresh":
+        if status == "Unknown":
             color = "#64748B"
             label = "?"
 
@@ -46,8 +46,10 @@ def create_parking_map(df, dest_lat, dest_lon, show_predictions=False):
             ratio = (
                 lots / total if pd.notna(lots) and pd.notna(total) and total > 0 else None
             )
-
-            label = str(int(lots) if ratio != None else "?")
+            if status == "Stale":
+                label = "!"
+            else:
+                label = str(int(lots) if ratio != None else "?")
 
             if ratio is None:
                 color = "#64748B"
@@ -66,7 +68,7 @@ def create_parking_map(df, dest_lat, dest_lon, show_predictions=False):
         if status == "Fresh" and pd.notna(lots):
             current_text = f"{int(lots)} lots"
         elif status == "Stale":
-            current_text = "Availability outdated"
+            current_text = f"{int(lots)} lots (Availability outdated)"
         else:
             current_text = "Availability unknown"
 
