@@ -40,6 +40,7 @@ This project uses publicly accessible Singapore government datasets and APIs.
 | [OneMap API](https://www.onemap.gov.sg/apidocs/) | Destination search and geographical coordinates |
 | [HDB Short-Term Parking Charges](https://www.hdb.gov.sg/parking/other-parking-matters/shortterm-parking/shortterm-parking-charges) | Official HDB parking rate reference |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Map data and attribution |
+| [OpenStreetMap / Nominatim](https://www.openstreetmap.org/copyright) | Place-name search and location information. |
 
 HDB datasets are provided under the [Singapore Open Data Licence](https://data.gov.sg/open-data-licence). 
 This project is independent and is not affiliated with or endorsed by HDB, OneMap, or the Singapore Government.

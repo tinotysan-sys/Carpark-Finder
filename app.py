@@ -5,7 +5,8 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from src.availability_api import load_carpark_data, check_availability_freshness
-from src.onemap_api import get_destination_coordinates, get_destination_suggestions
+from src.onemap_api import get_destination_suggestions
+from src.poi_api import search_poi
 from src.geospatial import find_nearest_carpark
 from src.pricing import add_prices
 from src.forecasting import predict_nearby
@@ -40,6 +41,20 @@ def find_exact_match(query, suggestions):
 
     return None
 
+def search_destination_combined(query):
+    query = query.strip()
+
+    if not query:
+        return []
+
+    # Search OneMap first
+    onemap_results = get_destination_suggestions(query)
+
+    if onemap_results:
+        return onemap_results
+
+    # Fallback to OpenStreetMap POI search
+    return search_poi(query)
 
 # --------------------------------------------
 # Page configuration
@@ -232,7 +247,7 @@ if st.button("Find Parking", type="primary"):
     else:
         try:
             with st.spinner("Searching destination..."):
-                suggestions = get_destination_suggestions(query)
+                suggestions = search_destination_combined(query)
 
             st.session_state.suggestions = suggestions
             st.session_state.searched_query = query
